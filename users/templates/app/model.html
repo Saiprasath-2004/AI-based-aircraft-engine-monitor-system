@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Failure Prediction</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url('https://cdn.wallpapersafari.com/79/94/Tm8eYP.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      background-color: #ffffffee;
+      max-width: 650px;
+      margin: 100px auto;
+      padding: 40px 50px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ce9233;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-control {
+      height: 45px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding-left: 15px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #ce9233;
+      box-shadow: 0 0 5px rgba(206, 146, 51, 0.4);
+      outline: none;
+    }
+
+    .btn-submit {
+      background-color: #ce9233;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #b3741f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Machine Failure Prediction</h1>
+    <form method="post" action="{% url 'model' %}">
+      {% csrf_token %}
+      <a class="rounded-lg px-4 py-2 bg-blue-500 text-blue-100 hover:bg-blue-600 duration-300" href="{% url 'fetch_firebase_data' %}">Request</a>
+
+      <div class="form-group">
+        <label for="Air_temperature">Air Temperature (K)</label>
+        <input type="number" step="0.000001" id="Air_temperature" value="{{ data2 }}"   name="Air_temperature" class="form-control" placeholder="Enter air temperature">
+      </div>
+
+      <div class="form-group">
+        <label for="Process_temperature">Process Temperature (K)</label>
+        <input type="number" step="0.000001" id="Process_temperature" value="{{ data4 }}"  name="Process_temperature" class="form-control" placeholder="Enter process temperature">
+      </div>
+
+      <div class="form-group">
+        <label for="Rotational_speed">Rotational Speed (rpm)</label>
+        <input type="number" step="0.000001" id="Rotational_speed" name="Rotational_speed" value="{{ data }}" class="form-control" placeholder="Enter rotational speed">
+      </div>
+
+      <div class="form-group">
+        <label for="Torque">Torque (Nm)</label>
+        <input type="number" step="0.000001" id="Torque" name="Torque" value="{{ data3 }}" class="form-control" placeholder="Enter torque">
+      </div>
+
+      <div class="form-group">
+        <label for="Tool_wear">Tool Wear (min)</label>
+        <input type="number" step="0.000001" id="Tool_wear" name="Tool_wear" class="form-control" placeholder="Enter tool wear time">
+      </div>
+
+      <button type="submit" class="btn-submit">Submit</button>
+    </form>
+  </div>
+
+</body>
+</html>
