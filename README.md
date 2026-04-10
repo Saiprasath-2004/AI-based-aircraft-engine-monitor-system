@@ -30,3 +30,5 @@ $ python manage.py runserver
    
 3. Open a browser and go to http://localhost:8000/
 
+# AI-based-aircraft-engine-monitor-system
+this is my aircraft enginer condition monitoring and fault prediction system which uses Iot and Machine learning Algorithms
